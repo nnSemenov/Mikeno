@@ -61,6 +61,7 @@ class momentumTransferSystem
 :
     public IOdictionary
 {
+protected:
     // Private Type Definitions
 
         typedef HashPtrTable
