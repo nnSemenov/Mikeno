@@ -58,7 +58,7 @@ tmp<volInternalScalarField> realizableKE<BasicMomentumTransportModel>::rCmu
 
     const volInternalScalarField W
     (
-        (2*sqrt(2.0))*((S&S)&&S)
+        (2*sqrt(scalar(2)))*((S&S)&&S)
        /(
             magS*S2
           + dimensionedScalar(dimensionSet(0, 0, -3, 0, 0), small)
@@ -163,10 +163,9 @@ realizableKE<BasicMomentumTransportModel>::realizableKE
         viscosity
     ),
 
-    A0_("A0", this->typeDict(type), 4.0),
-    C2_
-    ("C2", this->typeDict(type), 1.9),
-    sigmak_("sigmak", this->typeDict(type), 1.0),
+    A0_("A0", this->typeDict(type), 4),
+    C2_("C2", this->typeDict(type), 1.9),
+    sigmak_("sigmak", this->typeDict(type), 1),
     sigmaEps_("sigmaEps", this->typeDict(type), 1.2),
 
     k_
@@ -309,7 +308,7 @@ void realizableKE<BasicMomentumTransportModel>::correct()
       - fvm::laplacian(alpha*rho*DkEff(), k_)
      ==
         alpha()*rho()*G
-      - fvm::SuSp(2.0/3.0*alpha()*rho()*divU, k_)
+        - fvm::SuSp((2.0/3.0)*alpha()*rho()*divU, k_)
       - fvm::Sp(alpha()*rho()*epsilon_()/k_(), k_)
       + kSource()
       + fvModels.source(alpha, rho, k_)

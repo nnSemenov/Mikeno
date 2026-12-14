@@ -1,0 +1,44 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  dev
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvConstraints;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+momentumForce
+{
+    type            meanVelocityForce;
+
+    cellZone        all;
+
+    Ubar
+    {
+        type    coded;
+        name    Ubar;
+
+        code
+        #{
+            if (x <= 2)
+            {
+                return vector(2000*pow(10, (x - 7)), 0, 0);
+            }
+            else
+            {
+                return vector(10*pow(10, (x - 7)/2), 0, 0);
+            }
+        #};
+    }
+
+    #print
+}
+
+// ************************************************************************* //

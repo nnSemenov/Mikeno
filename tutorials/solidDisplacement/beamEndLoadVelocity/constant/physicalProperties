@@ -2,7 +2,7 @@
   =========                 |
   \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
    \\    /   O peration     | Website:  https://openfoam.org
-    \\  /    A nd           | Version:  13
+    \\  /    A nd           | Version:  dev
      \\/     M anipulation  |
 \*---------------------------------------------------------------------------*/
 FoamFile
@@ -10,10 +10,47 @@ FoamFile
     format      ascii;
     class       dictionary;
     location    "constant";
-    object      fvModels;
+    object      physicalProperties;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-#includeModel gradP
+rho
+{
+    type        uniform;
+    value       7854;
+}
+
+nu
+{
+    type        uniform;
+    value       0.0;
+}
+
+E
+{
+    type        uniform;
+    value       2e+11;
+}
+
+Cv
+{
+    type        uniform;
+    value       434;
+}
+
+kappa
+{
+    type        uniform;
+    value       60.5;
+}
+
+alphav
+{
+    type        uniform;
+    value       1.1e-05;
+}
+
+planeStress     yes;
+thermalStress   no;
 
 // ************************************************************************* //

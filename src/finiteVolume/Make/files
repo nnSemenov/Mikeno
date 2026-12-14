@@ -217,6 +217,7 @@ $(derivedPointPatchFields)/uniformFixedValue/uniformFixedValuePointPatchFields.C
 $(derivedPointPatchFields)/codedFixedValue/codedFixedValuePointPatchFields.C
 
 fields/DimensionedFields/DimensionedFieldFunctions/makeDimensionedPointFieldFunctions.C
+fields/DimensionedFields/DimensionedFieldFunctions/swirl/swirl_DimensionedFieldFunction.C
 
 fvPatchFields = fields/fvPatchFields
 $(fvPatchFields)/fvPatchField/fvPatchFields.C
@@ -444,6 +445,7 @@ $(schemes)/deferred/deferred.C
 $(schemes)/localMax/localMax.C
 $(schemes)/localMin/localMin.C
 $(schemes)/zonal/zonal_surfaceInterpolationScheme.C
+$(schemes)/zonalExtrapolated/zonalExtrapolated_surfaceInterpolationScheme.C
 
 $(schemes)/linearFit/linearFit.C
 $(schemes)/biLinearFit/biLinearFit.C

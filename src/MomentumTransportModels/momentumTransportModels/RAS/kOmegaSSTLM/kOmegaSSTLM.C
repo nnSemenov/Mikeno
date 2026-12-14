@@ -296,7 +296,7 @@ kOmegaSSTLM<BasicMomentumTransportModel>::ReThetat0
 
         } while (lambdaErr > lambdaErr_);
 
-        ReThetat0[celli] = max(thetat*Us[celli]/nu[celli], scalar(20));
+        ReThetat0[celli] = max(thetat*Us[celli]/nu[celli], 20);
     }
 
     if (maxIter > maxLambdaIter_)
@@ -322,15 +322,15 @@ tmp<volInternalScalarField> kOmegaSSTLM<BasicMomentumTransportModel>::Fonset
 
     const volInternalScalarField Fonset2
     (
-        min(max(Fonset1, pow4(Fonset1)), scalar(2))
+        min(max(Fonset1, pow4(Fonset1)), 2)
     );
 
-    const volInternalScalarField Fonset3(max(1 - pow3(RT/2.5), scalar(0)));
+    const volInternalScalarField Fonset3(max(1 - pow3(RT/2.5), 0));
 
     return volInternalScalarField::New
     (
         this->groupName("Fonset"),
-        max(Fonset2 - Fonset3, scalar(0))
+        max(Fonset2 - Fonset3, 0)
     );
 }
 
@@ -530,7 +530,7 @@ void kOmegaSSTLM<BasicMomentumTransportModel>::correctReThetatGammaInt()
     const volInternalScalarField Freattach(exp(-pow4(RT/20)));
     const volInternalScalarField gammaSep
     (
-        min(2*max(Rev/(3.235*ReThetac) - 1, scalar(0))*Freattach, scalar(2))
+        min(2*max(Rev/(3.235*ReThetac) - 1, 0)*Freattach, 2)
        *Fthetat
     );
 

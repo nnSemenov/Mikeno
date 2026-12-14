@@ -177,7 +177,7 @@ qZeta::qZeta
             IOobject::READ_IF_PRESENT,
             IOobject::AUTO_WRITE
         ),
-        epsilon_/(2.0*q_),
+        epsilon_/(2*q_),
         epsilon_.boundary().types()
     )
 {
@@ -220,7 +220,7 @@ void qZeta::correct()
     volInternalScalarField G
     (
         GName(),
-        nut_()/(2.0*q_())*2*magSqr(symm(fvi::grad(U_)))
+        nut_()/(2*q_())*2*magSqr(symm(fvi::grad(U_)))
     );
     const volInternalScalarField E
     (
@@ -234,10 +234,10 @@ void qZeta::correct()
       + fvm::div(phi_, zeta_)
       - fvm::laplacian(DzetaEff(), zeta_)
      ==
-        (2.0*C1_ - 1)*G*zeta_()/q_()
+        (2*C1_ - 1)*G*zeta_()/q_()
       - fvm::SuSp
         (
-            (2.0*C2_*f2()()() - dimensionedScalar(1.0))*zeta_()/q_(),
+            (2*C2_*f2()()() - dimensionedScalar(1))*zeta_()/q_(),
             zeta_
         )
       + E

@@ -202,6 +202,12 @@ public:
             return false;
         }
 
+        //- Energy type is enthalpy
+        virtual bool enthalpy() const
+        {
+            return true;
+        }
+
         //- Should the dpdt term be included in the enthalpy equation
         virtual Switch dpdt() const
         {
