@@ -35,11 +35,11 @@ void Foam::solvers::incompressibleFluid::momentumPredictor()
 
     tUEqn =
     (
-        fvm::ddt(U_) + fvm::div(phi(), U_)
-      + MRF.DDt(U_)
-      + momentumTransport->divDevSigma(U_)
+        fvm::ddt(U) + fvm::div(phi(), U)
+      + MRF.DDt(U)
+      + momentumTransport->divDevSigma(U)
      ==
-        fvModels().source(U_)
+        fvModels().source(U)
     );
     fvVectorMatrix& UEqn = tUEqn.ref();
 

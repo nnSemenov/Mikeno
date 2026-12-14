@@ -83,7 +83,7 @@ Foam::NutWallFunctionFvPatchScalarField<WallFunction>::uPlus
     const label patchi = patch().index();
 
     const momentumTransportModel& turbModel =
-        db().lookupType<momentumTransportModel>(internalField().group());
+        db().template lookupType<momentumTransportModel>(internalField().group());
 
     const scalarField& y = turbModel.yb()[patchi];
 

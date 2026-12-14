@@ -108,7 +108,7 @@ volScalarField capillarySystem::pressure_difference_from_common_p(
     const word &phase_i) const
 {
     auto phases_todo = fluid_phase_names();
-    const auto Nf = static_cast<scalar>(phases_todo.size());
+    const auto Nf [[maybe_unused]] = static_cast<scalar>(phases_todo.size());
 
     auto &mesh = phase_system_.mesh();
     volScalarField diff_p(IOobject("p-p_" + phase_i, mesh, IOobject::NO_READ,
@@ -120,23 +120,6 @@ volScalarField capillarySystem::pressure_difference_from_common_p(
     }
     diff_p = this->capillaryPressureModels_.at(phase_i)->capillary_pressure();
     return diff_p;
-    //    if (phase_i not_eq reference_phase_) {
-    //
-    //        diff_p += (Nf - 1) / Nf *
-    //            this->capillaryPressureModels_.at(phase_i)->capillary_pressure();
-    //    }
-    //    for (auto &name_j : phases_todo) {
-    //        if (name_j == phase_i) {
-    //            continue;
-    //        }
-    //        if (name_j == reference_phase_) {
-    //            continue;
-    //        }
-    //        diff_p -=
-    //            this->capillaryPressureModels_.at(name_j)->capillary_pressure()
-    //            / Nf;
-    //    }
-    //    return diff_p;
 }
 
 volScalarField capillarySystem::pressure_difference_between_phases(
