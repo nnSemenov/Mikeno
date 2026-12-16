@@ -125,9 +125,10 @@ Foam::regIOobject::regIOobject(const regIOobject& rio, bool registerCopy)
 
 Foam::regIOobject::~regIOobject()
 {
+    const objectRegistry& dbRef = db();
     if (objectRegistry::debug)
     {
-        if (this == &db())
+        if (this == &dbRef)
         {
             Pout<< "Destroying objectRegistry " << name()
                 << " in directory "
@@ -142,7 +143,12 @@ Foam::regIOobject::~regIOobject()
         }
     }
 
-    db().resetCacheTemporaryObject(*this);
+    if (this != &dbRef) {
+        // For top-level `regIOObject`, `db()` is self (but `objectRegistry`). Destructor of objectRegistry is already
+        // called, but `resetCacheTemporaryObject` still tries to use self as objectRegistry, that is UB.
+        // The if statement prevents this.
+        db().resetCacheTemporaryObject(*this);
+    }
 
     // Check out of objectRegistry if not owned by the registry
     if (!ownedByRegistry_)

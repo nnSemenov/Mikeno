@@ -25,15 +25,17 @@ License
 
 #include "edgeFaceCirculator.H"
 #include "primitiveMesh.H"
+#include "nullObject.H"
 
 // * * * * * * * * * * * * * * Static Data Members * * * * * * * * * * * * * //
 
-const Foam::primitiveMesh* const Foam::edgeFaceCirculator::endConstIterMeshPtr
-    = nullptr;
+// const Foam::primitiveMesh* const Foam::edgeFaceCirculator::endConstIterMeshPtr
+//     = reinterpret_cast<const Foam::primitiveMesh*>(Foam::nullObjectPtr);
 
+// Replace nullptr with nullObject. Dereferencing nullptr is UB
 const Foam::edgeFaceCirculator Foam::edgeFaceCirculator::endConstIter
 (
-    *Foam::edgeFaceCirculator::endConstIterMeshPtr, // primitiveMesh
+    NullObjectRef<primitiveMesh>(), // primitiveMesh
     -1,                                             // faceLabel
     false,                                          // ownerSide
     -1,                                             // index

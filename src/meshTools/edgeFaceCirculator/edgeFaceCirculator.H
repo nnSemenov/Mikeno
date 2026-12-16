@@ -89,7 +89,7 @@ class edgeFaceCirculator
     // Static Data Members
 
         //- End iterator primitiveMesh nullptr
-        static const primitiveMesh* const endConstIterMeshPtr;
+        // static const primitiveMesh* const endConstIterMeshPtr;
 
         //- End iterator
         static const edgeFaceCirculator endConstIter;

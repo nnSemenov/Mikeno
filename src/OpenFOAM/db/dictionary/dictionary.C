@@ -39,7 +39,7 @@ Foam::fileName Foam::dictionary::pathName
 {
     return
         parentDict.currentName().size()
-      ? parentDict.parent().isNull()
+      ? (&parentDict.parent() == &null) // don't use parentDict.parent().isNull(), if parent() is null, then calling isNull() is UB
         ? fileName(parentDict.currentName() + '!' + name)
         : parentDict.currentName()/name
       : name;
