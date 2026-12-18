@@ -199,6 +199,10 @@ int main(int argc, char *argv[])
 
     Info<< "End\n" << endl;
 
+    // Avoid use-after-free. A few function objects (like multiphaseEuler/populationBalanceMoments) holds
+    // a volField. We must release function objects before destructing mesh.
+    runTime.functionObjects().clear();
+
     return 0;
 }
 

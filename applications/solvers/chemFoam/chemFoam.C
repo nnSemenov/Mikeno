@@ -90,6 +90,10 @@ int main(int argc, char *argv[])
     Info << "Number of steps = " << runTime.timeIndex() << endl;
     Info << "End" << nl << endl;
 
+    // Avoid use-after-free. A few function objects (like multiphaseEuler/populationBalanceMoments) holds
+    // a volField. We must release function objects before destructing mesh.
+    runTime.functionObjects().clear();
+
     return 0;
 }
 
