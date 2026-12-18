@@ -73,10 +73,11 @@ export FOAM_SOLVERS=$FOAM_APP/solvers
 export FOAM_MODULES=$FOAM_APP/modules
 
 
-export PATH=$MIKENO_BINARY_INSTALL_PREFIX/bin:$WM_PROJECT_DIR/bin:$WM_PROJECT_DIR/bin/tools:$PATH
+export PATH=$MIKENO_BINARY_INSTALL_PREFIX/bin:$FOAM_USER_APPBIN:$WM_PROJECT_DIR/bin:$WM_PROJECT_DIR/bin/tools:$PATH
 export LD_LIBRARY_PATH=$FOAM_LIBBIN:$FOAM_LIBBIN/$FOAM_MPI:$FOAM_LIBBIN/dummy:$FOAM_USER_LIBBIN:$LD_LIBRARY_PATH
 export LIBRARY_PATH=$FOAM_LIBBIN:$FOAM_LIBBIN/$FOAM_MPI:$FOAM_LIBBIN/dummy:$LIBRARY_PATH
-
+# Tell mpi to ignore GPU devices because not used by openfoam. This also skips some memory leaks in opencl
+export HWLOC_COMPONENTS=-opencl,-cuda,-nvml,-rsmi,-levelzero,-gl
 
 #unset MIKENO_BINARY_INSTALL_PREFIX
 #unset platforms_dir
