@@ -54,7 +54,7 @@ Foam::functionObjects::flowType::flowType
 )
 :
     fvMeshFunctionObject(name, runTime, dict),
-    writeLocalObjects(obr_, false),
+    writeLocalObjects(obr_),
     fieldName_(dict.lookupOrDefault<word>("field", "U")),
     resultName_
     (
